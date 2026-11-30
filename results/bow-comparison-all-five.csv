@@ -1,0 +1,6 @@
+pressure_torr,mean_growth_stress_gpa,measured_bow_um,published_calculated_bow_um,growth_only_um,top_cooldown_um,transferred_stack_um,held_out_offset_um,loo_offset_model_um,loo_mean_bow_um,growth_only_residual_um,top_cooldown_residual_um,transferred_stack_residual_um,loo_offset_model_residual_um,loo_mean_bow_residual_um,published_calculated_bow_residual_um,damage,margin_um,reading_allowance_um,low_magnitude_um,high_magnitude_um,benchmark_class
+18.0,-0.9,23.0,24.0,-53.03361,5.89262,27.98996,81.0299,27.99629,47.0,-76.03361,-17.10738,4.98996,4.99629,24.0,1.0,no cracking reported,27.0,1,12.0,34.0,within benchmark
+37.5,-0.84,29.0,27.0,-49.49804,9.4282,31.52553,80.41379,30.91576,45.5,-78.49804,-19.5718,2.52553,1.91576,16.5,-2.0,no cracking reported,21.0,1,18.0,40.0,within benchmark
+75.0,-0.59,48.0,46.0,-34.76648,24.15976,46.25709,79.34668,44.58021,40.75,-82.76648,-23.84024,-1.74291,-3.41979,-7.25,-2.0,no cracking reported,2.0,0,38.0,58.0,overlaps benchmark
+125.0,-0.47,55.0,49.0,-27.69533,31.2309,53.32824,79.36447,51.66914,39.0,-82.69533,-23.7691,-1.67176,-3.33086,-16.0,-6.0,no cracking reported,-5.0,1,44.0,66.0,overlaps benchmark
+200.0,-0.41,56.0,54.0,-24.15976,34.76648,56.86381,79.99836,55.83861,38.75,-80.15976,-21.23352,0.86381,-0.16139,-17.25,-2.0,cracking reported,-6.0,1,45.0,67.0,overlaps benchmark

@@ -1,0 +1,6 @@
+pressure_torr,trace_stress_gpa,ensemble_stress_gpa,trace_minus_ensemble_gpa
+18.0,-0.89,-0.9,0.01
+37.5,-0.84,-0.84,0.0
+75.0,-0.56,-0.59,0.03
+125.0,-0.48625,-0.47,-0.01625
+200.0,-0.4175,-0.41,-0.0075

@@ -1,0 +1,31 @@
+scenario,pressure_torr,prediction_um,change_from_reference_um,residual_um
+reference scenario,18.0,27.98996,0.0,4.98996
+reference scenario,37.5,31.52553,0.0,2.52553
+reference scenario,75.0,46.25709,0.0,-1.74291
+reference scenario,125.0,53.32824,0.0,-1.67176
+reference scenario,200.0,56.86381,0.0,0.86381
+top cooldown 1.1 GPa,18.0,33.88258,5.89262,10.88258
+top cooldown 1.1 GPa,37.5,37.41816,5.89262,8.41816
+top cooldown 1.1 GPa,75.0,52.14972,5.89262,4.14972
+top cooldown 1.1 GPa,125.0,59.22086,5.89262,4.22086
+top cooldown 1.1 GPa,200.0,62.75644,5.89262,6.75644
+nucleation growth 1.4 GPa,18.0,26.88509,-1.10487,3.88509
+nucleation growth 1.4 GPa,37.5,30.42067,-1.10487,1.42067
+nucleation growth 1.4 GPa,75.0,45.15223,-1.10487,-2.84777
+nucleation growth 1.4 GPa,125.0,52.22337,-1.10487,-2.77663
+nucleation growth 1.4 GPa,200.0,55.75895,-1.10487,-0.24105
+nucleation growth 1.6 GPa,18.0,29.09483,1.10487,6.09483
+nucleation growth 1.6 GPa,37.5,32.6304,1.10487,3.6304
+nucleation growth 1.6 GPa,75.0,47.36196,1.10487,-0.63804
+nucleation growth 1.6 GPa,125.0,54.43311,1.10487,-0.56689
+nucleation growth 1.6 GPa,200.0,57.96868,1.10487,1.96868
+remove nucleation terms,18.0,5.89262,-22.09734,-17.10738
+remove nucleation terms,37.5,9.4282,-22.09734,-19.5718
+remove nucleation terms,75.0,24.15976,-22.09734,-23.84024
+remove nucleation terms,125.0,31.2309,-22.09734,-23.7691
+remove nucleation terms,200.0,34.76648,-22.09734,-21.23352
+hypothetical 140 mm measurement span,18.0,24.38237,-3.60759,1.38237
+hypothetical 140 mm measurement span,37.5,27.46224,-4.06329,-1.53776
+hypothetical 140 mm measurement span,75.0,40.29507,-5.96203,-7.70493
+hypothetical 140 mm measurement span,125.0,46.45482,-6.87342,-8.54518
+hypothetical 140 mm measurement span,200.0,49.5347,-7.32911,-6.4653

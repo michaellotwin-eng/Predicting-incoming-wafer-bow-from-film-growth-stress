@@ -1,0 +1,13 @@
+cohort,model,description,count,mae_um,rmse_um,mean_signed_error_um
+four intact,growth_only_um,Top-layer growth contribution only,4,79.99836,80.04976,-79.99836
+four intact,top_cooldown_um,Top-layer growth and cooldown,4,21.07213,21.26643,-21.07213
+four intact,transferred_stack_um,Transferred-stress stack scenario,4,2.73254,3.04592,1.02521
+four intact,loo_offset_model_um,Growth with held-out common offset,4,3.64339,3.82427,0.0
+four intact,loo_mean_bow_um,Held-out mean bow baseline,4,17.0,17.54676,0.0
+four intact,published_calculated_bow_um,Authors' calculation,4,2.75,3.3541,-2.25
+all five,growth_only_um,Top-layer growth contribution only,5,80.03064,80.07177,-80.03064
+all five,top_cooldown_um,Top-layer growth and cooldown,5,21.10441,21.25986,-21.10441
+all five,transferred_stack_um,Transferred-stress stack scenario,5,2.3588,2.75161,0.99293
+all five,loo_offset_model_um,Growth with held-out common offset,5,2.76482,3.20776,0.0
+all five,loo_mean_bow_um,Held-out mean bow baseline,5,16.2,17.05506,0.0
+all five,published_calculated_bow_um,Authors' calculation,5,2.6,3.1305,-2.2
