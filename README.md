@@ -38,3 +38,7 @@ python growth_figure.py
 ```
 
 Pressures are the units of comparison. The growth curves come from representative runs, while Figure 1c reports averages across runs. Replicate counts and wafer-level linkage are unknown. No post-growth manufacturing outcome was measured.
+
+## License
+
+The original analysis software and accompanying documentation are available under the [MIT License](LICENSE). The Ghosh et al. figure excerpts retain their [CC BY 4.0 attribution](data/figure1_digitization.md).
