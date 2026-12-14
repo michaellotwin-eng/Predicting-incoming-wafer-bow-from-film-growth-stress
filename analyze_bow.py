@@ -1,8 +1,8 @@
 """Compare signed bow models and evaluate absolute bow against the study limit."""
 import csv
-from math import sqrt
+from math import log, sqrt
 from pathlib import Path
-from statistics import mean
+from statistics import linear_regression, mean
 
 from reportlab.lib.colors import HexColor
 from reportlab.pdfgen.canvas import Canvas
@@ -18,6 +18,8 @@ MODELS = {
     "transferred_stack_um": "Transferred-stress stack scenario",
     "loo_offset_model_um": "Growth with held-out common offset",
     "loo_mean_bow_um": "Held-out mean bow baseline",
+    "loo_pressure_um": "Held-out linear pressure baseline",
+    "loo_log_pressure_um": "Held-out log pressure baseline",
     "published_calculated_bow_um": "Authors' calculation",
 }
 
@@ -42,7 +44,7 @@ def endpoints():
 def predictions(rows, include_cracked=False):
     observed = {r["pressure_torr"]: r["measured_bow_um"] for r in rows}
     growth = {r["pressure_torr"]: growth_bow_um(r["mean_growth_stress_gpa"]) for r in rows}
-    training = [p for p in observed if p != 200 or include_cracked]
+    training = [p for p, b in observed.items() if b is not None and (p != 200 or include_cracked)]
     for row in rows:
         p, s, b = row["pressure_torr"], row["mean_growth_stress_gpa"], row["measured_bow_um"]
         row["growth_only_um"] = growth[p]
@@ -50,9 +52,15 @@ def predictions(rows, include_cracked=False):
         row["transferred_stack_um"] = corrected_bow_um(s)
         row["held_out_offset_um"] = held_out_offset_um(p,growth,observed,training)
         row["loo_offset_model_um"] = growth[p] + row["held_out_offset_um"]
-        row["loo_mean_bow_um"] = mean(observed[k] for k in training if k != p and observed[k] is not None)
+        fit = [k for k in training if k != p]
+        bows = [observed[k] for k in fit]
+        row["loo_mean_bow_um"] = mean(bows)
+        row["pressure_fit"] = "interpolation" if min(fit) < p < max(fit) else "extrapolation"
+        for key, transform in (("loo_pressure_um", float), ("loo_log_pressure_um", log)):
+            slope, intercept = linear_regression([transform(k) for k in fit], bows)
+            row[key] = intercept + slope * transform(p)
         for key in MODELS:
-            row[key.replace("_um","_residual_um")] = None if b is None else row[key]-b
+            row[key.replace("_um","_residual_um")] = None if b is None or row[key] is None else row[key]-b
         row["damage"] = "cracking reported" if p == 200 else "no cracking reported"
         row["margin_um"] = None if b is None else LIMIT-abs(b)
         # The paper provides 75 Torr numerically; other measured bars incur a digitization allowance.
@@ -61,7 +69,7 @@ def predictions(rows, include_cracked=False):
         row["low_magnitude_um"] = None if b is None else max(0,abs(b)-RESOLUTION-allowance)
         row["high_magnitude_um"] = None if b is None else abs(b)+RESOLUTION+allowance
         if b is None:
-            decision = "unmeasured; cracked"
+            decision = "unmeasured"
         elif row["high_magnitude_um"] <= LIMIT:
             decision = "within benchmark"
         elif row["low_magnitude_um"] > LIMIT:
@@ -73,10 +81,13 @@ def predictions(rows, include_cracked=False):
 
 
 def scores(rows, cohort):
-    intact = [r for r in rows if cohort == "all five" or r["pressure_torr"] != 200]
+    observed = [r for r in rows if r["measured_bow_um"] is not None
+                and (cohort == "all five" or r["pressure_torr"] != 200)]
     output = []
     for key,name in MODELS.items():
-        err = [r[key]-r["measured_bow_um"] for r in intact]
+        err = [r[key]-r["measured_bow_um"] for r in observed if r[key] is not None]
+        if not err:
+            continue
         output.append(dict(cohort=cohort,model=key,description=name,count=len(err),mae_um=mean(map(abs,err)),
                            rmse_um=sqrt(mean(v*v for v in err)),mean_signed_error_um=mean(err)))
     return output
@@ -126,7 +137,7 @@ def draw(rows, path):
             for k in [-10,10]: c.line(x(p)-3,y(b+k),x(p)+3,y(b+k))
             c.circle(x(p),y(b),3,stroke=0,fill=1)
         else:
-            c.drawCentredString(x(p)-7,48,"cracked")
+            c.drawCentredString(x(p)-7,48,"unmeasured")
         for k,col,offset in [("transferred_stack_um",palette[1],-4),("published_calculated_bow_um",palette[2],4)]:
             c.setFillColor(HexColor(col))
             xx,yy=x(p)+offset,y(row[k])

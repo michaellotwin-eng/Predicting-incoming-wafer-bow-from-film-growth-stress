@@ -24,6 +24,12 @@ The published growth traces share a post-nucleation zero. That reference preserv
 
 The default geometry converts 1 N/m to 0.07366 µm of bow. At 800 nm, +0.1 GPa adds 5.89 µm. Across 150 nm, +0.1 GPa adds 1.10 µm. The nominal corrected model adds 1100 N/m to the growth-only load. The alternate top-layer thermal estimate of +1.1 GPa adds another 80 N/m. Prediction scales with the square of the effective diameter and inversely with the square of substrate thickness.
 
+## Pressure controls
+
+Each pressure-only model fits an intercept and slope by ordinary least squares to either pressure in Torr or the natural log of pressure divided by 1 Torr. Each training set excludes its target. The primary cohort uses the other intact conditions, and the all-five sensitivity includes the cracked condition whenever it is available for training. The transferred stack uses fixed inputs and has no fitted intercept. Model residuals are prediction minus measurement.
+
+The pressure_fit column marks targets inside or outside the training pressure range. The two interior intact conditions test interpolation. The low and high ends test extrapolation. These small within-study comparisons do not establish out-of-lot accuracy. Growth stress is an additional measured input, while the pressure controls use a setting known before deposition.
+
 ## References
 
 - S. Ghosh et al. (2025). Buffer-less gallium nitride high electron mobility heterostructures on silicon. *Advanced Materials*, 37, 2413127. See Figure 1, its caption, the Introduction and Experimental Section. [Article](https://doi.org/10.1002/adma.202413127) · [Open full text](https://orca.cardiff.ac.uk/id/eprint/175019/)

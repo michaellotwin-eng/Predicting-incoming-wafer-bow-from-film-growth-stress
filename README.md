@@ -20,6 +20,17 @@ Ghosh and colleagues published representative stress–thickness histories, mult
 
 The Stoney model with transferred nucleation and cooldown stresses yielded approximately 2.7 µm mean absolute error for the four intact pressures. A leave-one-pressure-out offset gave 3.6 µm, versus 17 µm using the other three measured bows alone. Across all five pressures the corresponding errors were 2.4, 2.8 and 16.2 µm. These within-study differences must be interpreted against ±10 µm instrument resolution. A scalar bow cannot establish the absence of damage or predict handling yield from this series.
 
+## Does stress add information beyond pressure?
+
+Two simpler models use growth pressure alone. Each fit omits the pressure being predicted, just as the fitted stress offset does. The comparison tests whether the recorded recipe setting already explains much of the bow trend.
+
+| Mean absolute error (µm) | Other pressures’ mean | Linear pressure | Log pressure | Growth plus fitted offset | Specified stack |
+|---|---:|---:|---:|---:|---:|
+| Four intact conditions | 17.00 | 7.11 | 4.78 | 3.64 | 2.73 |
+| All five conditions | 16.20 | 12.10 | 5.04 | 2.76 | 2.36 |
+
+Across the four intact conditions, adding the stress measurement through the offset model improves MAE by **1.14 µm** over the log-pressure fit. That difference is small relative to the reported ±10 µm bow resolution. The end pressures require extrapolation when withheld. Measuring incoming bow and checking for damage remain important near the benchmark, especially at 200 Torr where cracking was observed. [Methods and assumptions](mechanics-notes.md)
+
 - [Measured and predicted bow](results/bow-comparison.csv), with held-out offsets trained on intact pressures only. At 200 Torr, all four intact pressures form the training set.
 - [All-five-pressure comparison](results/bow-comparison-all-five.csv), with the held-out models refitted within this cohort.
 - [Model errors](results/model-scores.csv) and [sensitivity to stress and measurement span](results/model-sensitivity.csv).
