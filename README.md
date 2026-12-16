@@ -53,3 +53,5 @@ Pressures are the units of comparison. The growth curves come from representativ
 ## License
 
 The original analysis software and accompanying documentation are available under the [MIT License](LICENSE). The Ghosh et al. figure excerpts retain their [CC BY 4.0 attribution](data/figure1_digitization.md).
+
+<!-- Summary of film-stress models and wafer bow screening. -->
