@@ -20,7 +20,7 @@ Ghosh and colleagues published representative stress–thickness histories, mult
 
 The Stoney model with transferred nucleation and cooldown stresses yielded approximately 2.7 µm mean absolute error for the four intact pressures. A leave-one-pressure-out offset gave 3.6 µm, versus 17 µm using the other three measured bows alone. Across all five pressures the corresponding errors were 2.4, 2.8 and 16.2 µm. These within-study differences must be interpreted against ±10 µm instrument resolution. A scalar bow cannot establish the absence of damage or predict handling yield from this series.
 
-## Does stress add information beyond pressure?
+## Predictive value of film stress beyond growth pressure
 
 Two simpler models use growth pressure alone. Each fit omits the pressure being predicted, just as the fitted stress offset does. The comparison tests whether the recorded recipe setting already explains much of the bow trend.
 
